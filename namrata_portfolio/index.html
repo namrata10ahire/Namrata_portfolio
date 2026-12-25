@@ -2384,45 +2384,71 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="row about-me__content" data-aos="fade-up">
             <div class="column large-full about-me__text">
 
-                <p class="lead">
-    Hello! I'm <strong class="highlight-name">Namrata Ahire</strong>,
-    a <strong class="highlight">Computer Engineering graduate</strong>
-    and <strong class="highlight">CDAC PG-DAC certified professional</strong>,
-    currently working as a <strong class="highlight-tech">Software Developer</strong>
-    at Highclonoid Softec Pvt. Ltd. I enjoy building practical digital
-    solutions, solving problems, and continuously improving my development skills.
-</p>
+                <style>
+    .about-content p {
+        text-align: justify;
+        text-justify: inter-word;
+        line-height: 1.8;
+        margin-bottom: 18px;
+        width: 100%;
+    }
 
-<p>
-    My hands-on experience includes <strong class="highlight-tech">website
-    development, responsive user interfaces, frontend development,
-    and frontend-backend integration</strong>. I work with
-    <strong class="highlight-tech">Java, C, C++, SQL, HTML, CSS,
-    JavaScript, and React.js</strong>, supported by a foundation in
-    <strong class="highlight">Object-Oriented Programming and Database
-    Management</strong>.
-</p>
+    .about-content .lead {
+        line-height: 1.8;
+    }
 
-<p>
-    I have professional experience at <strong class="highlight-name">A1 Productions,
-    Nashik</strong>, where I completed internship and trainee roles before
-    progressing to a full-time Software Developer position. During this
-    experience, I worked on website development, responsive UI components,
-    implementing functionality, frontend-backend integration, debugging,
-    and website improvements. I also handled development tasks independently
-    in a small-team environment.
-</p>
+    @media (max-width: 768px) {
+        .about-content p {
+            text-align: justify;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+    }
+</style>
 
-<p>
-    My educational background includes a
-    <strong class="highlight">Bachelor of Engineering in Computer Engineering</strong>
-    and a <strong class="highlight-name">CDAC PG-DAC</strong> qualification.
-    I also gained earlier frontend development experience at
-    <strong class="highlight-name">Hirey Media and Technologies Pvt. Ltd.</strong>.
-    Currently, I am continuing my professional journey as a
-    <strong class="highlight-tech">Software Developer at Highclonoid Softec Pvt. Ltd.</strong>,
-    focusing on building practical software solutions and growing as a developer.
-</p>
+<div class="about-content">
+
+    <p class="lead">
+        Hello! I'm <strong class="highlight-name">Namrata Ahire</strong>,
+        a <strong class="highlight">Computer Engineering graduate</strong>
+        and <strong class="highlight">CDAC PG-DAC certified professional</strong>,
+        currently working as a <strong class="highlight-tech">Software Developer</strong>
+        at Highclonoid Softec Pvt. Ltd. I enjoy building practical digital
+        solutions, solving problems, and continuously improving my development skills.
+    </p>
+
+    <p>
+        My hands-on experience includes <strong class="highlight-tech">website
+        development, responsive user interfaces, frontend development,
+        and frontend-backend integration</strong>. I work with
+        <strong class="highlight-tech">Java, C, C++, SQL, HTML, CSS,
+        JavaScript, and React.js</strong>, supported by a foundation in
+        <strong class="highlight">Object-Oriented Programming and Database
+        Management</strong>.
+    </p>
+
+    <p>
+        I have professional experience at <strong class="highlight-name">A1 Productions,
+        Nashik</strong>, where I completed internship and trainee roles before
+        progressing to a full-time Software Developer position. During this
+        experience, I worked on website development, responsive UI components,
+        implementing functionality, frontend-backend integration, debugging,
+        and website improvements. I also handled development tasks independently
+        in a small-team environment.
+    </p>
+
+    <p>
+        My educational background includes a
+        <strong class="highlight">Bachelor of Engineering in Computer Engineering</strong>
+        and a <strong class="highlight-name">CDAC PG-DAC</strong> qualification.
+        I also gained earlier frontend development experience at
+        <strong class="highlight-name">Hirey Media and Technologies Pvt. Ltd.</strong>.
+        Currently, I am continuing my professional journey as a
+        <strong class="highlight-tech">Software Developer at Highclonoid Softec Pvt. Ltd.</strong>,
+        focusing on building practical software solutions and growing as a developer.
+    </p>
+
+</div>
             </div>
         </div>
 
@@ -2430,264 +2456,445 @@ document.addEventListener("DOMContentLoaded", function () {
     <!-- END ABOUT ME -->
 
 
-    <!-- EDUCATION & EXPERIENCE -->
-    <div class="about-experience">
 
-        <!-- EDUCATION HEADING -->
-        <div class="row heading-block" data-aos="fade-up">
-            <div class="column large-full">
-                <h2 class="section-heading" id="education">Education</h2>
-            </div>
+<style>
+/* EDUCATION & EXPERIENCE COMMON LAYOUT */
+.about-experience__timeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+/* COMMON CARD COLUMN */
+.about-experience__timeline > .column {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 30px;
+}
+
+/* COMMON TIMELINE */
+.about-experience__timeline .timeline {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* COMMON CARD BLOCK */
+.about-experience__timeline .timeline__block {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* COMMON HEADER */
+.about-experience__timeline .timeline__header {
+    min-height: 120px;
+    padding-bottom: 12px;
+}
+
+/* COMMON COMPANY / COLLEGE TITLE */
+.about-experience__timeline .item-title {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+/* COMMON SUBTITLE */
+.about-experience__timeline .timeline__header h5 {
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* COMMON DATE */
+.about-experience__timeline .timeline__timeframe {
+    line-height: 1.6;
+    min-height: 30px;
+    margin-bottom: 10px;
+}
+
+/* COMMON DESCRIPTION */
+.about-experience__timeline .timeline__desc {
+    flex-grow: 1;
+}
+
+.about-experience__timeline .timeline__desc p {
+    text-align: justify;
+    text-justify: inter-word;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+/* TABLET */
+@media screen and (max-width: 1024px) {
+    .about-experience__timeline > .column {
+        width: 50%;
+    }
+
+    .about-experience__timeline .timeline__header {
+        min-height: 135px;
+    }
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+    .about-experience__timeline > .column {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .about-experience__timeline .timeline__header {
+        min-height: auto;
+    }
+
+    .about-experience__timeline .timeline__desc p {
+        line-height: 1.7;
+        text-align: justify;
+    }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 480px) {
+    .about-experience__timeline > .column {
+        padding-left: 15px;
+        padding-right: 10px;
+    }
+
+    .about-experience__timeline .timeline__timeframe {
+        font-size: 13px;
+    }
+
+    .about-experience__timeline .item-title {
+        font-size: 19px;
+    }
+}
+</style>
+
+
+<!-- EDUCATION & EXPERIENCE -->
+<div class="about-experience">
+
+    <!-- EDUCATION HEADING -->
+    <div class="row heading-block" data-aos="fade-up">
+        <div class="column large-full">
+            <h2 class="section-heading" id="education">Education</h2>
         </div>
-
-        <!-- EDUCATION BLOCKS -->
-        <div class="row about-experience__timeline">
-
-            <!-- PG-DAC -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="100">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--education"></span>
-                    </div>
-
-                    <div class="timeline__block">
-                        <div class="timeline__bullet"></div>
-
-                        <div class="timeline__header">
-                            <p class="timeline__timeframe">August 2024 - February 2025</p>
-                            <h3 class="item-title">CDAC, Pune</h3>
-                            <h5>Post Graduate Diploma in Advanced Computing (PG-DAC)</h5>
-                        </div>
-
-                        <div class="timeline__desc">
-                            <p>
-                                Completed industry-oriented postgraduate training in advanced computing,
-                                with practical experience in Java, OOP, Spring Boot, JDBC, SQL,
-                                and application development.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- BE COMPUTER ENGINEERING -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="200">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--education"></span>
-                    </div>
-
-                    <div class="timeline__block">
-                        <div class="timeline__bullet"></div>
-
-                        <div class="timeline__header">
-                            <p class="timeline__timeframe">August 2020 - July 2024</p>
-                            <h3 class="item-title">Guru Gobind Singh College of Engineering, Nashik</h3>
-                            <h5>Bachelor of Engineering - Computer Engineering</h5>
-                        </div>
-
-                        <div class="timeline__desc">
-                            <p>
-                                Built a strong foundation in programming,
-                                data structures, database management,
-                                computer networks, and software engineering.
-                                <br>
-                                <strong>CGPA:</strong> 8.04 / 10
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- HSC -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="300">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--education"></span>
-                    </div>
-
-                    <div class="timeline__block">
-                        <div class="timeline__bullet"></div>
-
-                        <div class="timeline__header">
-                            <p class="timeline__timeframe">July 2019 - February 2020</p>
-                            <h3 class="item-title">K.S.K.W. College, Nashik</h3>
-                            <h5>Higher Secondary Certificate (HSC)</h5>
-                        </div>
-
-                        <div class="timeline__desc">
-                            <p>
-                                Completed higher secondary education,
-                                developing a foundation in academic learning,
-                                analytical thinking, and problem-solving.
-                                <br>
-                                <strong>Percentage:</strong> 65%
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- SSC -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="400">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--education"></span>
-                    </div>
-
-                    <div class="timeline__block">
-                        <div class="timeline__bullet"></div>
-
-                        <div class="timeline__header">
-                            <p class="timeline__timeframe">July 2017 - March 2018</p>
-                            <h3 class="item-title">M.R. Sarada Kanya Vidyamandir, Nashik</h3>
-                            <h5>Secondary School Certificate (SSC)</h5>
-                        </div>
-
-                        <div class="timeline__desc">
-                            <p>
-                                Completed secondary education with a strong
-                                academic foundation, developing discipline
-                                and a commitment to continuous learning.
-                                <br>
-                                <strong>Percentage:</strong> 87.60%
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-
-        <!-- EXPERIENCE HEADING -->
-        <div class="row heading-block" data-aos="fade-up">
-            <div class="column large-full">
-                <h2 class="section-heading" id="experience">Experience</h2>
-            </div>
-        </div>
-
-        <!-- EXPERIENCE CARDS -->
-        <div class="row about-experience__timeline">
-
-            <!-- HIGHCLONOID SOFTEC -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="100">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--work"></span>
-                    </div>
-
-                   <div class="timeline__block">
-    <div class="timeline__bullet"></div>
-
-    <div class="timeline__header">
-        <p class="timeline__timeframe">January 2027 - Present</p>
-
-        <h3 class="item-title">
-            <a href="http://highclonoidsoftec.com/hc/" target="_blank"
-               rel="noopener noreferrer">
-                Highclonoid Softec Pvt. Ltd.
-            </a>
-        </h3>
-
-        <h5>Software Developer</h5>
     </div>
 
-    <div class="timeline__desc">
-        <p>
-            Working as a Software Developer, contributing to the development
-            and maintenance of web applications. Involved in building responsive
-            user interfaces, implementing application functionality, integrating
-            frontend and backend components, debugging issues, and improving
-            application performance while collaborating on development tasks.
-        </p>
+    <!-- EDUCATION BLOCKS -->
+    <div class="row about-experience__timeline">
+
+        <!-- PG-DAC -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="100">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--education"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            August 2024 - February 2025
+                        </p>
+
+                        <h3 class="item-title">CDAC, Pune</h3>
+
+                        <h5>
+                            Post Graduate Diploma in Advanced Computing (PG-DAC)
+                        </h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Completed industry-oriented postgraduate training in advanced computing,
+                            with practical experience in Java, OOP, Spring Boot, JDBC, SQL,
+                            and application development.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- BE COMPUTER ENGINEERING -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="200">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--education"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            August 2020 - July 2024
+                        </p>
+
+                        <h3 class="item-title">
+                            Guru Gobind Singh College of Engineering, Nashik
+                        </h3>
+
+                        <h5>
+                            Bachelor of Engineering - Computer Engineering
+                        </h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Built a strong foundation in programming,
+                            data structures, database management,
+                            computer networks, and software engineering.
+                            <br>
+                            <strong>CGPA:</strong> 8.04 / 10
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- HSC -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="300">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--education"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            July 2019 - February 2020
+                        </p>
+
+                        <h3 class="item-title">K.S.K.W. College, Nashik</h3>
+
+                        <h5>Higher Secondary Certificate (HSC)</h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Completed higher secondary education,
+                            developing a foundation in academic learning,
+                            analytical thinking, and problem-solving.
+                            <br>
+                            <strong>Percentage:</strong> 65%
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- SSC -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="400">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--education"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            July 2017 - March 2018
+                        </p>
+
+                        <h3 class="item-title">
+                            M.R. Sarada Kanya Vidyamandir, Nashik
+                        </h3>
+
+                        <h5>Secondary School Certificate (SSC)</h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Completed secondary education with a strong
+                            academic foundation, developing discipline
+                            and a commitment to continuous learning.
+                            <br>
+                            <strong>Percentage:</strong> 87.60%
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
     </div>
+
+
+    <!-- EXPERIENCE HEADING -->
+    <div class="row heading-block" data-aos="fade-up">
+        <div class="column large-full">
+            <h2 class="section-heading" id="experience">Experience</h2>
+        </div>
+    </div>
+
+
+    <!-- EXPERIENCE BLOCKS -->
+    <div class="row about-experience__timeline">
+
+        <!-- HIGHCLONOID SOFTEC -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="100">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--work"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            January 2027 - Present
+                        </p>
+
+                        <h3 class="item-title">
+                            <a href="http://highclonoidsoftec.com/hc/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Highclonoid Softec Pvt. Ltd.
+                            </a>
+                        </h3>
+
+                        <h5>Software Developer</h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Working as a Software Developer, contributing to the development
+                            and maintenance of web applications. Involved in building responsive
+                            user interfaces, implementing application functionality, integrating
+                            frontend and backend components, debugging issues, and improving
+                            application performance while collaborating on development tasks.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- A1 PRODUCTIONS -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="200">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--work"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            Internship: Feb 2026 - July 2026 |
+                            Full-time: Aug 2026 - Dec 2026
+                        </p>
+
+                        <h3 class="item-title">
+                            A1 Productions, Nashik
+                        </h3>
+
+                        <h5>
+                            Web Developer Intern | Trainee | Software Developer
+                        </h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Worked on website development using HTML, CSS,
+                            JavaScript, and React.js. Developed responsive
+                            website layouts and user interface components,
+                            implemented website functionality, integrated
+                            frontend and backend components, and handled
+                            debugging and website improvements. Managed
+                            development tasks independently in a small-team
+                            environment.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- HIREY MEDIA AND TECHNOLOGIES -->
+        <div class="column large-half tab-full"
+             data-aos="fade-up" data-aos-delay="300">
+
+            <div class="timeline">
+
+                <div class="timeline__icon-wrap">
+                    <span class="timeline__icon timeline__icon--work"></span>
+                </div>
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">
+                            February 2023 - March 2023
+                        </p>
+
+                        <h3 class="item-title">
+                            Hirey Media and Technologies Pvt. Ltd., Nashik
+                        </h3>
+
+                        <h5>Frontend Developer Intern</h5>
+                    </div>
+
+                    <div class="timeline__desc">
+                        <p>
+                            Developed reusable and responsive UI components
+                            using React.js. Reduced page load time by 20%
+                            through frontend performance optimization.
+                            Integrated frontend with backend services for
+                            dynamic data rendering and collaborated in an
+                            Agile environment for efficient project delivery.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
 </div>
-
-            <!-- A1 PRODUCTIONS -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="200">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--work"></span>
-                    </div>
-
-                    <div class="timeline__block">
-                        <div class="timeline__bullet"></div>
-
-                        <div class="timeline__header">
-                            <p class="timeline__timeframe">
-                                Internship : Feb 2026 - July 2026 | Full-time: Aug 2026 - Dec 2026
-                            </p>
-                            <h3 class="item-title">A1 Productions, Nashik</h3>
-                            <h5>Web Developer Intern | Trainee | Software Developer</h5>
-                        </div>
-
-                        <div class="timeline__desc">
-                            <p>
-                                Worked on website development using HTML, CSS,
-                                JavaScript, and React.js. Developed responsive
-                                website layouts and user interface components,
-                                implemented website functionality, integrated
-                                frontend and backend components, and handled
-                                debugging and website improvements. Managed
-                                development tasks independently in a small-team
-                                environment.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- HIREY MEDIA AND TECHNOLOGIES -->
-            <div class="column large-half tab-full" data-aos="fade-up" data-aos-delay="300">
-                <div class="timeline">
-
-                    <div class="timeline__icon-wrap">
-                        <span class="timeline__icon timeline__icon--work"></span>
-                    </div>
-
-                    <div class="timeline__block">
-                        <div class="timeline__bullet"></div>
-
-                        <div class="timeline__header">
-                            <p class="timeline__timeframe">February 2023 - March 2023</p>
-                            <h3 class="item-title">Hirey Media and Technologies Pvt. Ltd., Nashik</h3>
-                            <h5>Frontend Developer Intern</h5>
-                        </div>
-
-                        <div class="timeline__desc">
-                            <p>
-                                Developed reusable and responsive UI components
-                                using React.js. Reduced page load time by 20%
-                                through frontend performance optimization.
-                                Integrated frontend with backend services for
-                                dynamic data rendering and collaborated in an
-                                Agile environment for efficient project delivery.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-    <!-- END EDUCATION & EXPERIENCE -->
+<!-- END EDUCATION & EXPERIENCE -->
 
 </section>
 <!-- END ABOUT SECTION -->
+
 
 
 <!-- ==========================================
